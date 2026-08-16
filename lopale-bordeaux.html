@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Opale — Night Club Chartrons, Bordeaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Jost:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0a0908;
+    --wine:#1c0f13;
+    --wine-deep:#3a0f18;
+    --gold:#c9a24c;
+    --gold-soft:#e4cd8e;
+    --ivory:#efe6d6;
+    --stone:#8c8577;
+    --line: rgba(201,162,76,0.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--ivory);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Big Shoulders Display', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    font-weight:900;
+    color:var(--gold-soft);
+  }
+  .mono{
+    font-family:'Space Mono', monospace;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* grain overlay */
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:999;
+    opacity:0.05;mix-blend-mode:overlay;
+  }
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 32px;
+    background:linear-gradient(to bottom, rgba(10,9,8,0.9), transparent);
+  }
+  nav .logo-mark{font-family:'Big Shoulders Display';font-weight:900;font-size:1.3rem;letter-spacing:0.12em;color:var(--gold-soft);}
+  nav ul{display:flex;gap:28px;list-style:none;}
+  nav ul li a{font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--stone);transition:color 0.3s;}
+  nav ul li a:hover{color:var(--gold);}
+  @media (max-width:720px){ nav ul{display:none;} }
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    position:relative;
+    padding:100px 24px 60px;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 20%, rgba(201,162,76,0.10), transparent 70%),
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(58,15,24,0.55), transparent 70%),
+      var(--void);
+  }
+  .hero .eyebrow{
+    font-family:'Space Mono';
+    font-size:0.72rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--stone);
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(3.6rem, 13vw, 8.5rem);
+    line-height:0.86;
+    letter-spacing:0.02em;
+    background:linear-gradient(180deg, #f3e2ae 0%, var(--gold) 55%, #8a6c2c 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 2px 30px rgba(201,162,76,0.18));
+  }
+  .hero .sub{
+    font-family:'Big Shoulders Display';
+    font-weight:500;
+    letter-spacing:0.5em;
+    font-size:0.85rem;
+    color:var(--ivory);
+    margin-top:8px;
+    opacity:0.75;
+  }
+  .hero .tagline{
+    margin-top:34px;
+    font-size:1.25rem;
+    font-style:italic;
+    font-weight:300;
+    color:var(--ivory);
+    max-width:32ch;
+  }
+  .hero .tagline::before,.hero .tagline::after{content:'—';color:var(--gold);margin:0 10px;}
+  .cta-row{
+    margin-top:44px;
+    display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+  }
+  .btn{
+    padding:15px 34px;
+    font-family:'Space Mono';
+    font-size:0.8rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    border-radius:2px;
+    transition:all 0.3s ease;
+    cursor:pointer;
+    display:inline-block;
+  }
+  .btn-gold{
+    background:var(--gold);
+    color:var(--void);
+    border:1px solid var(--gold);
+  }
+  .btn-gold:hover{background:transparent;color:var(--gold);}
+  .btn-line{
+    border:1px solid var(--line);
+    color:var(--ivory);
+  }
+  .btn-line:hover{border-color:var(--gold);color:var(--gold);}
+
+  .hero-hours{
+    margin-top:56px;
+    font-family:'Space Mono';
+    font-size:0.78rem;
+    letter-spacing:0.1em;
+    color:var(--stone);
+    display:flex;align-items:center;gap:10px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#7ac68f;box-shadow:0 0 8px #7ac68f;display:inline-block;}
+
+  .scroll-cue{
+    position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+    width:1px;height:46px;background:linear-gradient(var(--gold), transparent);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:0.2;}50%{opacity:0.9;}}
+
+  /* SECTION generic */
+  section{padding:110px 0;position:relative;}
+  .divider{
+    width:100%;height:1px;
+    background:linear-gradient(90deg, transparent, var(--line) 30%, var(--line) 70%, transparent);
+  }
+  .eyebrow-sm{
+    font-family:'Space Mono';font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:18px;display:block;
+  }
+  .fade-up{opacity:0;transform:translateY(28px);transition:opacity 0.9s ease, transform 0.9s ease;}
+  .fade-up.show{opacity:1;transform:translateY(0);}
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;grid-template-columns:1.3fr 0.9fr;gap:70px;align-items:start;
+  }
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid h2{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.02;margin-bottom:26px;}
+  .about-grid p{font-size:1.05rem;color:var(--ivory);opacity:0.88;max-width:52ch;}
+  .chip-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;}
+  .chip{
+    border:1px solid var(--line);padding:9px 18px;border-radius:30px;
+    font-family:'Space Mono';font-size:0.72rem;letter-spacing:0.06em;color:var(--gold-soft);
+  }
+
+  /* TICKET STUB */
+  .ticket{
+    background:var(--wine);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:34px;
+    position:relative;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .ticket::before,.ticket::after{
+    content:'';position:absolute;width:26px;height:26px;background:var(--void);
+    border-radius:50%;top:50%;transform:translateY(-50%);
+  }
+  .ticket::before{left:-13px;}
+  .ticket::after{right:-13px;}
+  .ticket .perf{
+    border-top:1px dashed var(--line);margin:22px 0;
+  }
+  .ticket .stat{
+    display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;
+  }
+  .ticket .stat .num{font-family:'Big Shoulders Display';font-weight:900;font-size:2.1rem;color:var(--gold-soft);}
+  .ticket .stat .lbl{font-family:'Space Mono';font-size:0.7rem;color:var(--stone);text-align:right;letter-spacing:0.05em;}
+
+  /* AMBIANCE strip */
+  .ambiance{
+    background:var(--wine);
+  }
+  .amb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--void);}
+  @media (max-width:760px){ .amb-grid{grid-template-columns:1fr;} }
+  .amb-card{
+    background:linear-gradient(155deg, #241014, #12080a);
+    padding:52px 34px;min-height:230px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    position:relative;overflow:hidden;
+  }
+  .amb-card::before{
+    content:attr(data-n);
+    position:absolute;top:20px;right:26px;
+    font-family:'Space Mono';font-size:0.7rem;color:var(--stone);
+  }
+  .amb-card h3{font-size:1.5rem;margin-bottom:8px;color:var(--gold-soft);}
+  .amb-card p{font-size:0.9rem;color:var(--stone);}
+
+  /* RESIDENTS */
+  .residents-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;
+  }
+  @media (max-width:760px){ .residents-grid{grid-template-columns:repeat(2,1fr);} }
+  .pass{
+    border:1px solid var(--line);
+    padding:26px 20px 22px;
+    text-align:center;
+    border-radius:4px;
+    background:linear-gradient(180deg, rgba(201,162,76,0.05), transparent);
+    transition:transform 0.35s ease, border-color 0.35s ease;
+  }
+  .pass:hover{transform:translateY(-6px);border-color:var(--gold);}
+  .pass .role{font-family:'Space Mono';font-size:0.62rem;letter-spacing:0.18em;color:var(--stone);text-transform:uppercase;}
+  .pass .name{font-family:'Big Shoulders Display';font-weight:700;font-size:1.35rem;margin-top:10px;color:var(--gold-soft);}
+  .pass .rule{width:30px;height:1px;background:var(--gold);margin:14px auto;}
+  .pass .id{font-family:'Space Mono';font-size:0.62rem;color:var(--stone);}
+
+  /* INFOS */
+  .infos-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  @media (max-width:800px){ .infos-grid{grid-template-columns:1fr;} }
+  .hours-table{width:100%;font-family:'Space Mono';font-size:0.88rem;margin-top:20px;}
+  .hours-table tr{border-bottom:1px solid rgba(201,162,76,0.12);}
+  .hours-table td{padding:11px 0;}
+  .hours-table td:last-child{text-align:right;color:var(--gold-soft);}
+  .hours-table tr.closed td{color:var(--stone);opacity:0.55;}
+  .hours-table tr.closed td:last-child{color:var(--stone);}
+  .contact-line{display:flex;gap:14px;align-items:center;margin-top:18px;font-size:0.98rem;}
+  .contact-line .k{font-family:'Space Mono';font-size:0.68rem;color:var(--stone);letter-spacing:0.1em;min-width:70px;}
+
+  .map-frame{
+    border:1px solid var(--line);border-radius:6px;padding:40px 30px;
+    min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--wine);
+    text-align:center;
+  }
+  .pin{
+    width:14px;height:14px;border-radius:50% 50% 50% 0;
+    background:var(--gold);transform:rotate(-45deg);margin-bottom:22px;
+    box-shadow:0 0 22px rgba(201,162,76,0.5);
+  }
+  .map-frame .place{font-family:'Big Shoulders Display';font-weight:700;font-size:1.2rem;color:var(--gold-soft);}
+  .map-frame .addr{font-family:'Space Mono';font-size:0.78rem;color:var(--stone);margin-top:6px;}
+
+  /* REVIEWS */
+  .avis-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px;}
+  @media (max-width:760px){ .avis-grid{grid-template-columns:1fr;} }
+  .avis-card{
+    border:1px solid var(--line);padding:36px;border-radius:6px;
+    background:linear-gradient(155deg, rgba(201,162,76,0.05), transparent);
+  }
+  .avis-card .big{font-family:'Big Shoulders Display';font-weight:900;font-size:3.2rem;color:var(--gold-soft);line-height:1;}
+  .avis-card .src{font-family:'Space Mono';font-size:0.68rem;letter-spacing:0.1em;color:var(--stone);margin-top:12px;text-transform:uppercase;}
+
+  /* INSTAGRAM */
+  .insta{
+    background:linear-gradient(180deg, var(--wine), var(--void));
+    text-align:center;
+  }
+  .insta h2{font-size:clamp(2rem,5vw,3rem);}
+  .insta .handle{font-family:'Space Mono';color:var(--gold);font-size:1rem;margin-top:14px;}
+  .insta .followers{color:var(--stone);font-size:0.9rem;margin-top:6px;}
+
+  /* FOOTER */
+  footer{
+    padding:60px 0 40px;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  footer .foot-brand{font-family:'Big Shoulders Display';font-weight:700;font-size:1.1rem;color:var(--gold-soft);letter-spacing:0.1em;}
+  footer .foot-addr{font-size:0.85rem;color:var(--stone);margin-top:10px;}
+  .demo-note{
+    margin-top:44px;padding-top:28px;border-top:1px dashed var(--line);
+    font-family:'Space Mono';font-size:0.72rem;color:var(--stone);
+    max-width:520px;margin-left:auto;margin-right:auto;line-height:1.8;
+  }
+  .demo-note a{color:var(--gold);border-bottom:1px solid var(--gold);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    .fade-up{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<svg class="grain" width="0" height="0">
+  <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter>
+</svg>
+<div class="grain" style="filter:url(#noise);background:black;"></div>
+
+<nav>
+  <div class="logo-mark">L'OPALE</div>
+  <ul>
+    <li><a href="#apropos">L'Opale</a></li>
+    <li><a href="#ambiance">Ambiance</a></li>
+    <li><a href="#residents">Programmation</a></li>
+    <li><a href="#infos">Infos</a></li>
+    <li><a href="#avis">Avis</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="eyebrow">Chartrons · Bordeaux</span>
+  <h1>L'OPALE</h1>
+  <div class="sub">NIGHT CLUB</div>
+  <p class="tagline">Des regards, une nuit, des souvenirs.</p>
+  <div class="cta-row">
+    <a href="tel:0682727374" class="btn btn-gold">Réserver · 06 82 72 73 74</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=12+rue+Sicard+Bordeaux" target="_blank" class="btn btn-line">Itinéraire</a>
+  </div>
+  <div class="hero-hours"><span class="dot"></span> Ouvert du lundi au samedi · 23h30 – 05h00</div>
+  <div class="scroll-cue"></div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ABOUT -->
+<section id="apropos">
+  <div class="wrap about-grid">
+    <div class="fade-up">
+      <span class="eyebrow-sm">L'Opale</span>
+      <h2>Le club référence<br>du quartier des Chartrons</h2>
+      <p>Une discothèque et club lounge à l'ambiance conviviale et au décor soigné, qui organise des soirées à thème toute la semaine. Entre cocktails soignés, résidents maison et piste toujours vivante, L'Opale est devenu un repère du Bordeaux nocturne.</p>
+      <div class="chip-row">
+        <span class="chip">Excellents cocktails</span>
+        <span class="chip">Bien pour danser</span>
+        <span class="chip">Soirées à thème</span>
+        <span class="chip">Fourchette de prix €</span>
+      </div>
+    </div>
+    <div class="ticket fade-up">
+      <div class="stat"><span class="num">96%</span><span class="lbl">Recommandé<br>par 23 avis · Facebook</span></div>
+      <div class="perf"></div>
+      <div class="stat"><span class="num">3,2</span><span class="lbl">Note moyenne<br>272 avis · Google</span></div>
+      <div class="perf"></div>
+      <div class="stat"><span class="num">23h30</span><span class="lbl">Ouverture<br>lun – sam</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBIANCE -->
+<section class="ambiance" id="ambiance">
+  <div class="wrap">
+    <span class="eyebrow-sm">L'expérience</span>
+    <h2 class="fade-up" style="font-size:clamp(2rem,5vw,3rem);max-width:16ch;">Trois énergies, une seule âme</h2>
+  </div>
+  <div class="amb-grid" style="margin-top:50px;">
+    <div class="amb-card fade-up" data-n="01"><h3>Le décor</h3><p>Ambiance feutrée, lumières chaudes et détails soignés dans chaque recoin du club.</p></div>
+    <div class="amb-card fade-up" data-n="02"><h3>Les cocktails</h3><p>Une carte pensée pour accompagner la nuit du premier verre jusqu'au dernier titre.</p></div>
+    <div class="amb-card fade-up" data-n="03"><h3>La piste</h3><p>Le cœur du club — pensée pour danser, du premier morceau jusqu'à 5h du matin.</p></div>
+  </div>
+</section>
+
+<!-- RESIDENTS -->
+<section id="residents">
+  <div class="wrap">
+    <span class="eyebrow-sm">Programmation</span>
+    <h2 class="fade-up" style="font-size:clamp(2rem,5vw,3rem);">Nos résidents</h2>
+    <p class="fade-up" style="max-width:52ch;margin-top:18px;color:var(--stone);">Une programmation qui tourne chaque semaine entre nos DJ résidents. Line-up complète du mois disponible sur Instagram.</p>
+    <div class="residents-grid">
+      <div class="pass fade-up"><div class="role">Resident DJ</div><div class="name">Klempy</div><div class="rule"></div><div class="id">L'OPALE · CHARTRONS</div></div>
+      <div class="pass fade-up"><div class="role">Resident DJ</div><div class="name">Michael Clark</div><div class="rule"></div><div class="id">L'OPALE · CHARTRONS</div></div>
+      <div class="pass fade-up"><div class="role">Resident DJ</div><div class="name">Mike.M</div><div class="rule"></div><div class="id">L'OPALE · CHARTRONS</div></div>
+      <div class="pass fade-up"><div class="role">Resident DJ</div><div class="name">Lukas Rolivsky</div><div class="rule"></div><div class="id">L'OPALE · CHARTRONS</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- INFOS -->
+<section id="infos">
+  <div class="wrap infos-grid">
+    <div class="fade-up">
+      <span class="eyebrow-sm">Infos pratiques</span>
+      <h2 style="font-size:clamp(2rem,5vw,2.8rem);">Horaires & contact</h2>
+      <table class="hours-table">
+        <tr><td>Lundi</td><td>23h30 – 05h00</td></tr>
+        <tr><td>Mardi</td><td>23h30 – 05h00</td></tr>
+        <tr><td>Mercredi</td><td>23h30 – 05h00</td></tr>
+        <tr><td>Jeudi</td><td>23h30 – 05h00</td></tr>
+        <tr><td>Vendredi</td><td>23h30 – 05h00</td></tr>
+        <tr><td>Samedi</td><td>23h30 – 05h00</td></tr>
+        <tr class="closed"><td>Dimanche</td><td>Fermé</td></tr>
+      </table>
+      <div class="contact-line"><span class="k mono">TÉL</span> <a href="tel:0682727374">06 82 72 73 74</a></div>
+      <div class="contact-line"><span class="k mono">MAIL</span> <a href="mailto:sarah.opale@laposte.net">sarah.opale@laposte.net</a></div>
+    </div>
+    <div class="map-frame fade-up">
+      <div class="pin"></div>
+      <div class="place">12 rue Sicard</div>
+      <div class="addr">Place du Marché des Chartrons<br>33000 Bordeaux, France</div>
+    </div>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis" style="background:var(--wine);">
+  <div class="wrap">
+    <span class="eyebrow-sm">Ils y sont allés</span>
+    <h2 class="fade-up" style="font-size:clamp(2rem,5vw,3rem);">Ce qu'on en dit</h2>
+    <div class="avis-grid">
+      <div class="avis-card fade-up">
+        <div class="big">96%</div>
+        <p style="margin-top:10px;color:var(--ivory);">de recommandation sur la page Facebook du club, sur 23 avis publiés.</p>
+        <div class="src">Facebook · Page officielle</div>
+      </div>
+      <div class="avis-card fade-up">
+        <div class="big">3,2 / 5</div>
+        <p style="margin-top:10px;color:var(--ivory);">note moyenne calculée sur 272 avis Google, sur l'ensemble des visites.</p>
+        <div class="src">Google · Fiche établissement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="insta">
+  <div class="wrap">
+    <span class="eyebrow-sm">Suivre L'Opale</span>
+    <h2>@lopalebordeaux</h2>
+    <p class="handle">Faites passer le mot.</p>
+    <p class="followers">1 770 abonnés · Danse et boîte de nuit</p>
+    <div class="cta-row" style="margin-top:30px;">
+      <a href="https://www.instagram.com/lopalebordeaux/" target="_blank" class="btn btn-gold">Voir le profil</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">L'OPALE — NIGHT CLUB CHARTRONS</div>
+    <div class="foot-addr">12 rue Sicard, 33000 Bordeaux · 06 82 72 73 74 · sarah.opale@laposte.net</div>
+
+    <div class="demo-note">
+      Ceci est un site vitrine d'aperçu, réalisé à titre d'exemple pour L'Opale à partir d'informations publiques (Facebook, Google, Instagram). Conçu par <a href="mailto:jade.build.pro@gmail.com">Jade Build</a> — sites web clés en main pour indépendants et établissements.
+    </div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
